@@ -1,35 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tax Maxx
+
+Tax Maxx is a full-stack tax knowledge library built with Next.js App Router,
+TypeScript, Tailwind CSS, and Supabase. It is designed for browsing and
+organizing tax code concepts, not filing returns.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create `.env.local` from `.env.example` when connecting Supabase:
 
-## Learn More
+```bash
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+```
 
-To learn more about Next.js, take a look at the following resources:
+When these values are absent, the app uses seeded in-memory sample data so the
+UI and API routes still run locally.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Supabase
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Run `supabase/schema.sql` in your Supabase SQL editor to create the expected
+tables, then run `supabase/seed.sql` to load the sample code library.
 
-## Deploy on Vercel
+- `codes`
+- `folders`
+- `folder_codes`
+- `saved_codes`
+
+The `folder_codes` table uses a composite primary key on `(folder_id, code_slug)`
+to prevent duplicate folder entries.
+
+## Routes
+
+- `/` - home with search, trending codes, and folder preview
+- `/search` - searchable code list
+- `/codes/[slug]` - structured code entry using slug-based routing
+- `/folders` - folder list and create form
+- `/folders/[id]` - folder detail with remove controls
+
+## API Routes
+
+- `GET /api/codes`
+- `GET /api/codes/[slug]`
+- `GET /api/search?q=`
+- `POST /api/folders`
+- `POST /api/folders/add-code`
+- `DELETE /api/folders/remove-code`
+- `POST /api/saved/toggle`
+
+## Structure
+
+- `src/app` - App Router pages and route handlers
+- `src/components` - `CodeCard`, `FolderCard`, `SectionBlock`, forms, and controls
+- `src/lib/supabaseClient.ts` - reusable Supabase client
+- `src/lib/data.ts` - data access layer with Supabase and seeded fallback
+- `src/lib/mockData.ts` - local sample code/folder data
+
+## Scripts
+
+```bash
+npm run dev
+npm run lint
+npm run build
+```
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
