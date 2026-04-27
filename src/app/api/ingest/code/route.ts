@@ -1,79 +1,72 @@
-import { createClient } from '@/lib/supabaseClient'
+import { createServiceClient } from '@/lib/supabaseClient'
 
 export async function POST(req: Request) {
-  const supabase = createClient()
-  const body = await req.json()
+  try {
+    const supabase = createServiceClient()
+    const body = await req.json()
 
-  for (const code of body.codes) {
-    // 1. Insert code
-    const { data: insertedCode, error } = await supabase
-      .from('codes')
-      .insert({
+    const { codes, sections = [], tags = [], related_slugs = [] } = body
+
+    if (!Array.isArray(codes) || codes.length === 0) {
+      return Response.json({ error: 'codes array is required' }, { status: 400 })
+    }
+
+    // Build slug → sections/tags lookup from top-level arrays
+    const sectionsBySlug: Record<string, unknown[]> = {}
+    for (const s of sections) {
+      sectionsBySlug[s.slug] = s.blocks ?? []
+    }
+
+    const tagsBySlug: Record<string, string[]> = {}
+    for (const t of tags) {
+      tagsBySlug[t.slug] = t.tags ?? []
+    }
+
+    const inserted: string[] = []
+    const errors: { slug: string; error: string }[] = []
+
+    for (const code of codes) {
+      const { error } = await supabase.from('codes').insert({
         slug: code.slug,
         title: code.title,
         definition: code.definition,
-        irs_reference: code.irs_reference,
-        category: code.category,
-        risk_level: code.risk_level
+        irc_reference: code.irc_reference,
+        irs_source: code.irs_source,
+        source_section: code.source_section,
+        why_it_exists: code.why_it_exists,
+        scene: code.scene,
+        rule_type: code.rule_type,
+        qualification_rules: code.qualification_rules ?? [],
+        qualifies: code.qualifies ?? [],
+        not_qualifies: code.not_qualifies ?? [],
+        mistakes: code.mistakes ?? [],
+        why_missed: code.why_missed,
+        when_to_use: code.when_to_use,
+        scenario: code.scenario,
+        scenario_explanation: code.scenario_explanation ?? [],
+        matched_rules: code.matched_rules ?? [],
+        tags: tagsBySlug[code.slug] ?? [],
+        sections: sectionsBySlug[code.slug] ?? [],
+        related_slugs: related_slugs,
       })
-      .select()
-      .single()
 
-    if (error) throw error
-
-    const codeId = insertedCode.id
-
-    // 2. Insert sections
-    const sections = code.sections.map((s: any, i: number) => ({
-      code_id: codeId,
-      section_type: s.type,
-      content: Array.isArray(s.content)
-        ? JSON.stringify(s.content)
-        : s.content,
-      order_index: i
-    }))
-
-    await supabase.from('code_sections').insert(sections)
-
-    // 3. Handle tags
-    for (const tagName of code.tags) {
-      let { data: tag } = await supabase
-        .from('tags')
-        .select('*')
-        .eq('name', tagName)
-        .single()
-
-      if (!tag) {
-        const { data: newTag } = await supabase
-          .from('tags')
-          .insert({ name: tagName })
-          .select()
-          .single()
-        tag = newTag
-      }
-
-      await supabase.from('code_tags').insert({
-        code_id: codeId,
-        tag_id: tag.id
-      })
-    }
-
-    // 4. Related codes (by slug lookup)
-    for (const slug of code.related_slugs || []) {
-      const { data: related } = await supabase
-        .from('codes')
-        .select('id')
-        .eq('slug', slug)
-        .single()
-
-      if (related) {
-        await supabase.from('related_codes').insert({
-          code_id: codeId,
-          related_code_id: related.id
-        })
+      if (error) {
+        errors.push({ slug: code.slug, error: error.message })
+      } else {
+        inserted.push(code.slug)
       }
     }
+
+    console.log(`[ingest/code] inserted: ${inserted.length}, errors: ${errors.length}`)
+
+    if (errors.length > 0) {
+      return Response.json({ status: 'partial', inserted, errors }, { status: 207 })
+    }
+
+    return Response.json({ status: 'success', inserted })
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Unknown error'
+    console.error('[ingest/code] fatal:', message)
+    return Response.json({ error: message }, { status: 500 })
   }
-
-  return Response.json({ status: 'success' })
 }
