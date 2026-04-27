@@ -1,0 +1,243 @@
+{
+  "codes": [
+    {
+      "title": "Kiddie Tax: When Your Child's Investment Income Gets Taxed at Your Rate",
+      "slug": "kiddie-tax-unearned-income-parent-rate",
+      "definition": "If your child has investment income above a small threshold, the IRS taxes it at your rate — not your child's lower rate — to prevent parents from shifting income to reduce their tax bill.",
+      "why_it_exists": "Before this rule, high-income parents could park dividend-paying investments in a child's name and have that income taxed at the child's much lower rate. The kiddie tax closed that loophole.",
+      "scene": "A parent in the 32% bracket puts dividend stocks in their 15-year-old's custodial account. The child earns $4,000 in dividends. After the deduction offset, the excess is taxed at the parent's 32% rate — not the child's lower rate.",
+      "rule_type": "eligibility",
+      "qualification_rules": [
+        "Child has not turned 18 before the end of the tax year",
+        "At least one parent is alive at the close of the taxable year",
+        "Child does not file a joint return for the tax year"
+      ],
+      "irc_reference": "26 U.S.C. § 1(g)",
+      "irs_source": "26 U.S. Code § 1 - Tax Imposed",
+      "source_section": "Unearned Income of Children Taxed as if Parent's Income",
+      "qualifies": [
+        "Child under 18 at year-end",
+        "Child 18 or a qualifying full-time student whose earned income is less than half their support",
+        "At least one parent is alive at year-end",
+        "Child does not file a joint return"
+      ],
+      "not_qualifies": [
+        "Earned income (wages, tips, self-employment) — excluded from the kiddie tax base entirely",
+        "Distributions from a qualified disability trust — treated as earned income",
+        "Children who are married and file jointly",
+        "Children with no living parent at year-end"
+      ],
+      "mistakes": [
+        "Assuming college students are always exempt — a 19-year-old student whose earned income is less than half their support still qualifies",
+        "Thinking a custodial account automatically saves taxes — the kiddie tax often eliminates that benefit entirely",
+        "Forgetting to include the parent's TIN on the child's return, which is required when the kiddie tax applies"
+      ],
+      "why_missed": "Parents assume that assets in a child's name get taxed at the child's rate. The kiddie tax is usually only discovered when a CPA flags it at filing time.",
+      "when_to_use": "Any time you are putting investment assets in a child's name, or when your child has income from interest, dividends, or capital gains.",
+      "scenario": "A financial advisor in the 32% marginal tax bracket places $50,000 of dividend-paying ETFs into a UTMA account for his 15-year-old daughter, expecting the dividends to be taxed at her 10% rate. The account generates $3,800 in qualified dividends during the year. Because the daughter has not turned 18 by December 31, at least one parent is alive, and she does not file a joint return, the excess unearned income above the deduction floor is taxed at her father's 32% rate — not hers.",
+      "scenario_explanation": [
+        "Child has not turned 18 before the end of the tax year → the daughter is 15 at year-end, well below the age threshold",
+        "At least one parent is alive at the close of the taxable year → the father is alive and the primary account custodian",
+        "Child does not file a joint return for the tax year → the daughter files her own single return for the year"
+      ],
+      "matched_rules": [
+        "Child has not turned 18 before the end of the tax year",
+        "At least one parent is alive at the close of the taxable year",
+        "Child does not file a joint return for the tax year"
+      ]
+    },
+    {
+      "title": "Kiddie Tax Base: How Net Unearned Income Is Calculated",
+      "slug": "kiddie-tax-net-unearned-income-calculation",
+      "definition": "The kiddie tax doesn't hit all of your child's investment income — only the slice above a two-part deduction floor, which shields a meaningful amount from the parent's higher rate.",
+      "why_it_exists": "Congress wanted to target only clear income-shifting — not penalize children with modest savings accounts. The double-deduction floor keeps small amounts of investment income out of the kiddie tax base entirely.",
+      "scene": "A 16-year-old earns $2,500 in interest from a savings account. After subtracting the standard deduction limitation for dependents twice, only the excess above that floor is treated as net unearned income subject to the parent's rate — so a child with modest income may owe nothing under the kiddie tax.",
+      "rule_type": "computation",
+      "qualification_rules": [
+        "Income must be from unearned sources — interest, dividends, capital gains — not wages or self-employment",
+        "Net unearned income is the excess above twice the standard deduction limitation for dependents",
+        "Net unearned income cannot exceed the child's total taxable income for the year"
+      ],
+      "irc_reference": "26 U.S.C. § 1(g)(4)",
+      "irs_source": "26 U.S. Code § 1 - Tax Imposed",
+      "source_section": "Net Unearned Income Definition",
+      "qualifies": [
+        "Unearned income above twice the standard deduction limitation for dependents",
+        "Interest, dividends, and capital gains all count toward the base",
+        "Itemized deductions directly tied to producing unearned income can increase the offset"
+      ],
+      "not_qualifies": [
+        "Wages, tips, or self-employment income — fully excluded",
+        "Income from a qualified disability trust — treated as earned income",
+        "Any amount exceeding the child's total taxable income for the year"
+      ],
+      "mistakes": [
+        "Assuming all investment income is subject — the double-deduction floor can shelter a meaningful amount",
+        "Forgetting that itemized deductions tied to investment income can increase the offset and shrink the taxable base"
+      ],
+      "why_missed": "The two-layer calculation — subtract the deduction limit twice, then apply the parent's rate — is counterintuitive. Most families don't realize how much income is shielded.",
+      "when_to_use": "Use this to calculate exactly how much of your child's investment income will be taxed at your rate versus their own.",
+      "scenario": "A 14-year-old earns $3,200 in interest from a savings bond her grandparents funded. The standard deduction limitation for dependents is $1,300 for the year, so the deduction floor is $2,600. The net unearned income subject to the kiddie tax is only $600 — the excess above $2,600 — and that amount does not exceed her total taxable income of $3,200 for the year.",
+      "scenario_explanation": [
+        "Income must be from unearned sources — interest, dividends, capital gains — not wages or self-employment → savings bond interest is unearned income; the child has no wages",
+        "Net unearned income is the excess above twice the standard deduction limitation for dependents → $3,200 minus $2,600 (2 × $1,300) = $600 of net unearned income",
+        "Net unearned income cannot exceed the child's total taxable income for the year → $600 is less than her $3,200 taxable income, so no cap applies"
+      ],
+      "matched_rules": [
+        "Income must be from unearned sources — interest, dividends, capital gains — not wages or self-employment",
+        "Net unearned income is the excess above twice the standard deduction limitation for dependents",
+        "Net unearned income cannot exceed the child's total taxable income for the year"
+      ]
+    },
+    {
+      "title": "Kiddie Tax Proration Across Multiple Children",
+      "slug": "kiddie-tax-allocable-parental-tax-proration",
+      "definition": "When more than one child in a family owes the kiddie tax, each child's share of the extra tax is proportional to how much unearned income they contributed relative to all siblings combined.",
+      "why_it_exists": "Without a proration rule, the extra tax burden couldn't be fairly assigned across siblings. The proportional calculation prevents double-counting and keeps the math clean when multiple children have investment income.",
+      "scene": "Two siblings — ages 14 and 16 — each have investment income subject to the kiddie tax. The older has $6,000 in net unearned income, the younger $2,000. The older child bears 75% of the allocable parental tax. Their divorced parents use the custodial parent's rate — not whichever parent has the higher income.",
+      "rule_type": "computation",
+      "qualification_rules": [
+        "Multiple children of the same parent must each independently qualify for the kiddie tax",
+        "Each child's share is their net unearned income divided by all siblings' combined net unearned income",
+        "For unmarried parents, the custodial parent's tax rate governs the calculation",
+        "For married parents filing separately, the spouse with the higher taxable income is used"
+      ],
+      "irc_reference": "26 U.S.C. § 1(g)(3)",
+      "irs_source": "26 U.S. Code § 1 - Tax Imposed",
+      "source_section": "Allocable Parental Tax",
+      "qualifies": [
+        "Two or more children of the same parent each independently qualify for the kiddie tax",
+        "Proration is based on each child's share of aggregate net unearned income",
+        "For divorced parents, the custodial parent's rate applies",
+        "For MFS parents, the higher-income spouse's rate applies"
+      ],
+      "not_qualifies": [
+        "A child with zero net unearned income has no allocable share",
+        "Children who don't otherwise meet the kiddie tax age and dependency requirements"
+      ],
+      "mistakes": [
+        "Divorced parents assuming either parent's rate can apply — only the custodial parent's governs",
+        "Forgetting that the parent's own deductions and credits are not reduced by children's unearned income in this calculation"
+      ],
+      "why_missed": "Families with multiple children don't realize the kiddie tax interacts across siblings — the presence of two qualifying kids changes how each child's share is calculated.",
+      "when_to_use": "Use this when more than one child qualifies for the kiddie tax in the same year, or when navigating which parent's rate applies post-divorce.",
+      "scenario": "A divorced couple's two children — a 14-year-old with $6,000 in net unearned income and a 16-year-old with $2,000 — both qualify for the kiddie tax. The aggregate net unearned income is $8,000. The 14-year-old bears 75% of the allocable parental tax ($6,000 ÷ $8,000) and the 16-year-old bears 25%. Because the parents are divorced, only the custodial mother's tax rate is used — regardless of which parent has higher income.",
+      "scenario_explanation": [
+        "Multiple children of the same parent must each independently qualify for the kiddie tax → both children are under 18, have a living custodial parent, and do not file jointly",
+        "Each child's share is their net unearned income divided by all siblings' combined net unearned income → 14-year-old: $6,000 ÷ $8,000 = 75%; 16-year-old: $2,000 ÷ $8,000 = 25%",
+        "For unmarried parents, the custodial parent's tax rate governs the calculation → the mother is the custodial parent; her marginal rate applies to both children's kiddie tax",
+        "For married parents filing separately, the spouse with the higher taxable income is used → not applicable here; parents are divorced, not MFS"
+      ],
+      "matched_rules": [
+        "Multiple children of the same parent must each independently qualify for the kiddie tax",
+        "Each child's share is their net unearned income divided by all siblings' combined net unearned income",
+        "For unmarried parents, the custodial parent's tax rate governs the calculation",
+        "For married parents filing separately, the spouse with the higher taxable income is used"
+      ]
+    },
+    {
+      "title": "Annual Inflation Adjustment of Tax Brackets",
+      "slug": "annual-inflation-adjustment-tax-brackets",
+      "definition": "Every year the IRS adjusts the income thresholds for each tax bracket upward using a chained inflation index — so a cost-of-living raise doesn't silently push you into a higher rate.",
+      "why_it_exists": "Without annual adjustments, inflation alone would gradually push taxpayers into higher brackets even with no real increase in purchasing power — a hidden tax increase. The C-CPI-U indexing mechanism prevents that.",
+      "scene": "A single filer earning $44,000 sits in the 22% bracket. When their employer gives a 3% raise that matches inflation exactly, the bracket thresholds shift upward by a similar amount — keeping them in the same bracket rather than spilling into 24%.",
+      "rule_type": "threshold",
+      "qualification_rules": [
+        "Adjustments apply to all five filing categories: MFJ, Head of Household, Single, MFS, and Estates/Trusts",
+        "Adjustments are calculated using the C-CPI-U for the preceding year relative to the 2016 CPI baseline",
+        "Bracket thresholds are rounded down to the nearest $50 (or $25 for married filing separately)"
+      ],
+      "irc_reference": "26 U.S.C. § 1(f)",
+      "irs_source": "26 U.S. Code § 1 - Tax Imposed",
+      "source_section": "Phaseout of Marriage Penalty in 15-Percent Bracket; Inflation Adjustments",
+      "qualifies": [
+        "All five filing categories receive annual bracket adjustments",
+        "Adjustments are based on C-CPI-U relative to 2016 baseline",
+        "Applies to thresholds for all brackets across all filing statuses"
+      ],
+      "not_qualifies": [
+        "Tax rates themselves — rates never change under this mechanism, only the income thresholds",
+        "Provisions using a base year after 2016 — those use C-CPI-U for both the numerator and denominator"
+      ],
+      "mistakes": [
+        "Using last year's bracket thresholds — they shift every January",
+        "Using standard CPI instead of C-CPI-U when projecting brackets — the chained index typically rises more slowly",
+        "Assuming the 36% and 39.6% brackets adjust the same way as lower brackets — they use 1993 as the base year, not 1992"
+      ],
+      "why_missed": "Most people just look up the current year's table. The mechanism only matters when projecting across years or explaining why thresholds shift.",
+      "when_to_use": "Use this when projecting taxes a year or more ahead, or when explaining why IRS bracket thresholds shift slightly each January.",
+      "scenario": "A payroll manager at a mid-size manufacturing firm is setting employee withholding tables for the new calendar year. She knows the IRS has adjusted bracket thresholds upward based on the prior year's C-CPI-U reading relative to the 2016 baseline. The 22% bracket for single filers now begins $400 higher than last year — rounded down to the nearest $50 — meaning employees near the bracket boundary may need their withholding adjusted downward.",
+      "scenario_explanation": [
+        "Adjustments apply to all five filing categories: MFJ, Head of Household, Single, MFS, and Estates/Trusts → the payroll manager updates tables for all filing statuses including single filers",
+        "Adjustments are calculated using the C-CPI-U for the preceding year relative to the 2016 CPI baseline → the IRS used the published C-CPI-U for the prior August to set this year's thresholds",
+        "Bracket thresholds are rounded down to the nearest $50 (or $25 for married filing separately) → the raw adjustment of $412 rounds down to $400 for single filers; MFS employees get $25 increments"
+      ],
+      "matched_rules": [
+        "Adjustments apply to all five filing categories: MFJ, Head of Household, Single, MFS, and Estates/Trusts",
+        "Adjustments are calculated using the C-CPI-U for the preceding year relative to the 2016 CPI baseline",
+        "Bracket thresholds are rounded down to the nearest $50 (or $25 for married filing separately)"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "slug": "kiddie-tax-unearned-income-parent-rate",
+      "blocks": [
+        { "type": "definition", "content": "If your child has investment income above a small threshold, the IRS taxes it at your rate — not your child's lower rate — to prevent parents from shifting income to reduce their tax bill." },
+        { "type": "why_it_exists", "content": "Before this rule, high-income parents could park dividend-paying investments in a child's name and have that income taxed at the child's much lower rate. The kiddie tax closed that loophole." },
+        { "type": "scene", "content": "A parent in the 32% bracket puts dividend stocks in their 15-year-old's custodial account. The child earns $4,000 in dividends. After the deduction offset, the excess is taxed at the parent's 32% rate — not the child's lower rate." },
+        { "type": "qualifies", "content": ["Child under 18 at year-end", "Child 18 or a qualifying full-time student whose earned income is less than half their support", "At least one parent is alive at year-end", "Child does not file a joint return"] },
+        { "type": "not_qualifies", "content": ["Earned income (wages, tips, self-employment) — excluded from the kiddie tax base entirely", "Distributions from a qualified disability trust — treated as earned income", "Children who are married and file jointly", "Children with no living parent at year-end"] },
+        { "type": "mistakes", "content": ["Assuming college students are always exempt — a 19-year-old student whose earned income is less than half their support still qualifies", "Thinking a custodial account automatically saves taxes — the kiddie tax often eliminates that benefit entirely", "Forgetting to include the parent's TIN on the child's return, which is required when the kiddie tax applies"] },
+        { "type": "scenario", "content": "A financial advisor in the 32% marginal tax bracket places $50,000 of dividend-paying ETFs into a UTMA account for his 15-year-old daughter, expecting the dividends to be taxed at her 10% rate. The account generates $3,800 in qualified dividends during the year. Because the daughter has not turned 18 by December 31, at least one parent is alive, and she does not file a joint return, the excess unearned income above the deduction floor is taxed at her father's 32% rate — not hers." },
+        { "type": "when_to_use", "content": "Any time you are putting investment assets in a child's name, or when your child has income from interest, dividends, or capital gains." }
+      ]
+    },
+    {
+      "slug": "kiddie-tax-net-unearned-income-calculation",
+      "blocks": [
+        { "type": "definition", "content": "The kiddie tax doesn't hit all of your child's investment income — only the slice above a two-part deduction floor, which shields a meaningful amount from the parent's higher rate." },
+        { "type": "why_it_exists", "content": "Congress wanted to target only clear income-shifting — not penalize children with modest savings accounts. The double-deduction floor keeps small amounts of investment income out of the kiddie tax base entirely." },
+        { "type": "scene", "content": "A 16-year-old earns $2,500 in interest from a savings account. After subtracting the standard deduction limitation for dependents twice, only the excess above that floor is treated as net unearned income subject to the parent's rate — so a child with modest income may owe nothing under the kiddie tax." },
+        { "type": "qualifies", "content": ["Unearned income above twice the standard deduction limitation for dependents", "Interest, dividends, and capital gains all count toward the base", "Itemized deductions directly tied to producing unearned income can increase the offset"] },
+        { "type": "not_qualifies", "content": ["Wages, tips, or self-employment income — fully excluded", "Income from a qualified disability trust — treated as earned income", "Any amount exceeding the child's total taxable income for the year"] },
+        { "type": "mistakes", "content": ["Assuming all investment income is subject — the double-deduction floor can shelter a meaningful amount", "Forgetting that itemized deductions tied to investment income can increase the offset and shrink the taxable base"] },
+        { "type": "scenario", "content": "A 14-year-old earns $3,200 in interest from a savings bond her grandparents funded. The standard deduction limitation for dependents is $1,300 for the year, so the deduction floor is $2,600. The net unearned income subject to the kiddie tax is only $600 — the excess above $2,600 — and that amount does not exceed her total taxable income of $3,200 for the year." },
+        { "type": "when_to_use", "content": "Use this to calculate exactly how much of your child's investment income will be taxed at your rate versus their own." }
+      ]
+    },
+    {
+      "slug": "kiddie-tax-allocable-parental-tax-proration",
+      "blocks": [
+        { "type": "definition", "content": "When more than one child in a family owes the kiddie tax, each child's share of the extra tax is proportional to how much unearned income they contributed relative to all siblings combined." },
+        { "type": "why_it_exists", "content": "Without a proration rule, the extra tax burden couldn't be fairly assigned across siblings. The proportional calculation prevents double-counting and keeps the math clean when multiple children have investment income." },
+        { "type": "scene", "content": "Two siblings — ages 14 and 16 — each have investment income subject to the kiddie tax. The older has $6,000 in net unearned income, the younger $2,000. The older child bears 75% of the allocable parental tax. Their divorced parents use the custodial parent's rate — not whichever parent has the higher income." },
+        { "type": "qualifies", "content": ["Two or more children of the same parent each independently qualify for the kiddie tax", "Proration is based on each child's share of aggregate net unearned income", "For divorced parents, the custodial parent's rate applies", "For MFS parents, the higher-income spouse's rate applies"] },
+        { "type": "not_qualifies", "content": ["A child with zero net unearned income has no allocable share", "Children who don't otherwise meet the kiddie tax age and dependency requirements"] },
+        { "type": "mistakes", "content": ["Divorced parents assuming either parent's rate can apply — only the custodial parent's governs", "Forgetting that the parent's own deductions and credits are not reduced by children's unearned income in this calculation"] },
+        { "type": "scenario", "content": "A divorced couple's two children — a 14-year-old with $6,000 in net unearned income and a 16-year-old with $2,000 — both qualify for the kiddie tax. The aggregate net unearned income is $8,000. The 14-year-old bears 75% of the allocable parental tax ($6,000 ÷ $8,000) and the 16-year-old bears 25%. Because the parents are divorced, only the custodial mother's tax rate is used — regardless of which parent has higher income." },
+        { "type": "when_to_use", "content": "Use this when more than one child qualifies for the kiddie tax in the same year, or when navigating which parent's rate applies post-divorce." }
+      ]
+    },
+    {
+      "slug": "annual-inflation-adjustment-tax-brackets",
+      "blocks": [
+        { "type": "definition", "content": "Every year the IRS adjusts the income thresholds for each tax bracket upward using a chained inflation index — so a cost-of-living raise doesn't silently push you into a higher rate." },
+        { "type": "why_it_exists", "content": "Without annual adjustments, inflation alone would gradually push taxpayers into higher brackets even with no real increase in purchasing power — a hidden tax increase. The C-CPI-U indexing mechanism prevents that." },
+        { "type": "scene", "content": "A single filer earning $44,000 sits in the 22% bracket. When their employer gives a 3% raise that matches inflation exactly, the bracket thresholds shift upward by a similar amount — keeping them in the same bracket rather than spilling into 24%." },
+        { "type": "qualifies", "content": ["All five filing categories receive annual bracket adjustments", "Adjustments are based on C-CPI-U relative to 2016 baseline", "Applies to thresholds for all brackets across all filing statuses"] },
+        { "type": "not_qualifies", "content": ["Tax rates themselves — rates never change under this mechanism, only the income thresholds", "Provisions using a base year after 2016 — those use C-CPI-U for both the numerator and denominator"] },
+        { "type": "mistakes", "content": ["Using last year's bracket thresholds — they shift every January", "Using standard CPI instead of C-CPI-U when projecting brackets — the chained index typically rises more slowly", "Assuming the 36% and 39.6% brackets adjust the same way as lower brackets — they use 1993 as the base year, not 1992"] },
+        { "type": "scenario", "content": "A payroll manager at a mid-size manufacturing firm is setting employee withholding tables for the new calendar year. She knows the IRS has adjusted bracket thresholds upward based on the prior year's C-CPI-U reading relative to the 2016 baseline. The 22% bracket for single filers now begins $400 higher than last year — rounded down to the nearest $50 — meaning employees near the bracket boundary may need their withholding adjusted downward." },
+        { "type": "when_to_use", "content": "Use this when projecting taxes a year or more ahead, or when explaining why IRS bracket thresholds shift slightly each January." }
+      ]
+    }
+  ],
+  "tags": [
+    { "slug": "kiddie-tax-unearned-income-parent-rate", "tags": ["parents with investment portfolios", "high-income households", "families with UTMA/UGMA accounts", "parents of college students"] },
+    { "slug": "kiddie-tax-net-unearned-income-calculation", "tags": ["parents of minors with investment accounts", "tax preparers", "financial planners"] },
+    { "slug": "kiddie-tax-allocable-parental-tax-proration", "tags": ["families with multiple minor investors", "divorced or separated parents", "tax preparers with multi-child households"] },
+    { "slug": "annual-inflation-adjustment-tax-brackets", "tags": ["all individual taxpayers", "financial planners doing multi-year projections", "payroll administrators"] }
+  ],
+  "related_slugs": []
+}
